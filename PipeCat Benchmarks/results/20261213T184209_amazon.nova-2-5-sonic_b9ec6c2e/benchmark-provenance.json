@@ -1,0 +1,9 @@
+{
+  "benchmark": "aiwf_medium_context_speech_nova_sonic_optimized",
+  "prompt_version": "nova-sonic-optimized-v1",
+  "prompt_sha256": "e822c2ab6b61573a998cc77c8e60685144375ea5e80807501cd20fb98e44a203",
+  "pipeline": "nova-sonic",
+  "model": "amazon.nova-2-5-sonic",
+  "service": null,
+  "thinking": null
+}

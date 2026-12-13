@@ -1,0 +1,4 @@
+dce15b083945725ff373230a87565e9837d95f01
+Add prompt-optimized Nova 2.5 Sonic speech row
+multi-turn-eval                0.1.0       /Users/pveer/Desktop/SonicPOC/PipeCat Benchmarks/aiewf-eval
+pipecat-ai                     1.12.0
