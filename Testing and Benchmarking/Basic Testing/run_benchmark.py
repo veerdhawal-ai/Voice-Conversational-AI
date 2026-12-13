@@ -2,9 +2,9 @@
 
 Run from the repo root with the venv that matches the backend:
     source "AWS credentials.sh"
-    source .venv-sonic25/bin/activate  && python "Testing and Benchmarking/run_benchmark.py" --backend strands
-    source .venv-pipecat/bin/activate  && python "Testing and Benchmarking/run_benchmark.py" --backend pipecat
-Then compare:  python "Testing and Benchmarking/report.py"
+    source .venv-sonic25/bin/activate  && python "Testing and Benchmarking/Basic Testing/run_benchmark.py" --backend strands
+    source .venv-pipecat/bin/activate  && python "Testing and Benchmarking/Basic Testing/run_benchmark.py" --backend pipecat
+Then compare:  python "Testing and Benchmarking/Basic Testing/report.py"
 
 Each scenario is synthesized with the macOS `say` voice, streamed to Nova Sonic in real time as
 16 kHz PCM, and scored. Every turn uses a fresh session so earlier turns cannot affect later ones.

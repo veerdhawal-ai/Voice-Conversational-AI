@@ -11,7 +11,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 HERE = Path(__file__).parent
-REPO_ROOT = HERE.parent
+REPO_ROOT = HERE.parent.parent  # <repo>/Testing and Benchmarking/Basic Testing -> <repo>
 BASIC_DIR = REPO_ROOT / "Basic Integration"
 CACHE_DIR = HERE / ".audio_cache"
 RESULTS_DIR = HERE / "results"

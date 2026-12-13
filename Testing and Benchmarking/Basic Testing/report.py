@@ -1,7 +1,7 @@
 """Compare the latest benchmark result for each backend and write results/report.md.
 
-    python "Testing and Benchmarking/report.py"            # latest result per backend
-    python "Testing and Benchmarking/report.py" a.json b.json   # specific result files
+    python "Testing and Benchmarking/Basic Testing/report.py"            # latest result per backend
+    python "Testing and Benchmarking/Basic Testing/report.py" a.json b.json   # specific result files
 """
 import json
 import sys

@@ -1,4 +1,4 @@
-# Testing and Benchmarking
+# Basic Testing
 
 Headless test harness for the two Nova 2.5 Sonic voice bots in `../Basic Integration/`
 (`StrandsSonicIntegration.py` and `PipecatSonicIntegration.py`). No mic or speakers needed.
@@ -19,12 +19,12 @@ From the repo root:
 source "AWS credentials.sh"
 
 source .venv-sonic25/bin/activate
-python "Testing and Benchmarking/run_benchmark.py" --backend strands --runs 3
+python "Testing and Benchmarking/Basic Testing/run_benchmark.py" --backend strands --runs 3
 
 source .venv-pipecat/bin/activate
-python "Testing and Benchmarking/run_benchmark.py" --backend pipecat --runs 3
+python "Testing and Benchmarking/Basic Testing/run_benchmark.py" --backend pipecat --runs 3
 
-python "Testing and Benchmarking/report.py"      # side-by-side table -> results/report.md
+python "Testing and Benchmarking/Basic Testing/report.py"      # side-by-side table -> results/report.md
 ```
 Useful flags: `--only tool_joke brevity`, `--sensitivity HIGH`, `--voice matthew`,
 `--model-id amazon.nova-2-sonic-v1:0` (Nova 2 baseline), `--scenarios my_scenarios.json`.
@@ -47,5 +47,5 @@ Add an entry to `scenarios.json`: `id`, `utterance`, `expect_tool` (tool name or
 - Pipecat needs an initial turn to start. The harness primes it with "Say only the single word Ready" and
   strips that word from the first response, because Pipecat delivers Nova's text one turn late.
 - Pipecat marks a response complete after 2.5 s without output; Strands uses Sonic's response-stop event.
-- `results/` and `.audio_cache/` are git-ignored.
+- `results/` holds the published benchmark runs (JSON per run plus `report.md`); `.audio_cache/` is git-ignored.
 - Requires macOS (`say`) and AWS credentials with Bedrock access to `amazon.nova-2-5-sonic`.
