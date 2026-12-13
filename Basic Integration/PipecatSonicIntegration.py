@@ -23,7 +23,7 @@ import pyaudio
 from pipecat.adapters.llm.schemas.function_schema import FunctionSchema
 from pipecat.adapters.llm.schemas.tools_schema import ToolsSchema
 from pipecat.audio.vad.silero import SileroVADAnalyzer
-from pipecat.frames.frames import EndTaskFrame, LLMRunFrame
+from pipecat.frames.frames import EndTaskFrame, Frame, LLMRunFrame, TranscriptionFrame
 from pipecat.pipeline.pipeline import Pipeline
 from pipecat.pipeline.runner import PipelineRunner
 from pipecat.pipeline.task import PipelineParams, PipelineTask
@@ -32,9 +32,8 @@ from pipecat.processors.aggregators.llm_response_universal import (
     AssistantTurnStoppedMessage,
     LLMContextAggregatorPair,
     LLMUserAggregatorParams,
-    UserTurnStoppedMessage,
 )
-from pipecat.processors.frame_processor import FrameDirection
+from pipecat.processors.frame_processor import FrameDirection, FrameProcessor
 from pipecat.services.aws.nova_sonic.llm import AWSNovaSonicLLMService
 from pipecat.services.llm_service import FunctionCallParams
 from pipecat.transports.local.audio import (
@@ -171,6 +170,21 @@ TOOLS = ToolsSchema(
 )
 
 
+class UserTranscriptPrinter(FrameProcessor):
+    """Prints the user's speech transcript.
+
+    Nova Sonic sends the transcript upstream as a TranscriptionFrame after the turn
+    ends, which can be after the local VAD turn has already closed, so aggregator
+    turn events miss it. Place this processor directly before the LLM service (upstream frames flow toward the mic).
+    """
+
+    async def process_frame(self, frame: Frame, direction: FrameDirection):
+        await super().process_frame(frame, direction)
+        if isinstance(frame, TranscriptionFrame) and frame.text.strip():
+            print(f"You: {frame.text.strip()}", flush=True)
+        await self.push_frame(frame, direction)
+
+
 def build_llm() -> AWSNovaSonicLLMService:
     """Create the Nova 2.5 Sonic service with tools registered."""
     llm = AWSNovaSonicLLMService(
@@ -226,16 +240,13 @@ async def main():
         [
             transport.input(),
             user_aggregator,
+            UserTranscriptPrinter(),
             llm,
             transport.output(),
             assistant_aggregator,
         ]
     )
     task = PipelineTask(pipeline, params=PipelineParams(enable_metrics=True, enable_usage_metrics=True))
-
-    @user_aggregator.event_handler("on_user_turn_stopped")
-    async def on_user_turn_stopped(aggregator, strategy, message: UserTurnStoppedMessage):
-        print(f"You: {message.content}")
 
     @assistant_aggregator.event_handler("on_assistant_turn_stopped")
     async def on_assistant_turn_stopped(aggregator, message: AssistantTurnStoppedMessage):
