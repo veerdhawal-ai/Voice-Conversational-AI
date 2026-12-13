@@ -1,0 +1,13 @@
+# AWS credentials — never commit
+AWS credentials.sh
+AWS credentials-earlyaccess.sh
+*.credentials.sh
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Env
+.env
+.venv-sonic25/
