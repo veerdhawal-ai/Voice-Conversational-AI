@@ -7,7 +7,8 @@ Voice chatbot using:
 Requires strands-agents >= 1.59 and Python 3.12+. Use the dedicated venv:
     source "AWS credentials.sh"
     source .venv-sonic25/bin/activate
-    python3 StrandsSonicIntegration.py
+    python3 "Basic Integration/StrandsSonicIntegration.py"
+(run from the repo root)
 Nova 2.5 Sonic is available in us-east-1, us-west-2, eu-north-1, ap-northeast-1.
 Press Ctrl+C to end the conversation.
 """
