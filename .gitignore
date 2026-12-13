@@ -11,3 +11,4 @@ __pycache__/
 # Env
 .env
 .venv-sonic25/
+.venv-pipecat/
