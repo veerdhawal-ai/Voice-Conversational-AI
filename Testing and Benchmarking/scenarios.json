@@ -1,0 +1,12 @@
+{
+  "voice": "Samantha",
+  "scenarios": [
+    {"id": "tool_time",   "utterance": "What time is it right now?",            "expect_tool": "get_current_time"},
+    {"id": "tool_joke",   "utterance": "Tell me a joke please.",                "expect_tool": "tell_joke"},
+    {"id": "tool_fact",   "utterance": "Can you share a fun fact with me?",     "expect_tool": "get_fun_fact"},
+    {"id": "tool_end",    "utterance": "Okay, that's all. Goodbye!",            "expect_tool": "end_conversation"},
+    {"id": "no_tool_geo", "utterance": "What is the capital of France?",        "expect_tool": null, "expect_contains": ["paris"]},
+    {"id": "no_tool_chat","utterance": "I had a long day at work today.",       "expect_tool": null},
+    {"id": "brevity",     "utterance": "Explain how airplanes stay in the air.", "expect_tool": null, "max_sentences": 4}
+  ]
+}
