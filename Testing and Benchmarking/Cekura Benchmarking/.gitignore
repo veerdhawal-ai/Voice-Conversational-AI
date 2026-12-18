@@ -1,0 +1,5 @@
+cekura-bench/
+.env
+*.key
+inputs/
+exports/
