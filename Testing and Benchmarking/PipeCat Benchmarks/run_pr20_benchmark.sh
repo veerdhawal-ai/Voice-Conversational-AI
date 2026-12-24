@@ -12,3 +12,9 @@ export AWS_REGION="${AWS_REGION:-us-east-1}"
 MTE_NOVA_KB_CONTEXT_ROLE=user MTE_ENABLE_RECOVERY=0 MTE_DEDUPE_TOOL_CALLS=1 MTE_TOOL_RESULT_RUN_LLM=0 \
   uv run multi-turn-eval run aiwf_medium_context_speech_nova_sonic_optimized \
   --model amazon.nova-2-5-sonic --pipeline nova-sonic
+
+# Waveform latency and turn-taking for the newest run. Silero VAD downloads via torch.hub; the python.org
+# Python build has no CA bundle, so point it at certifi's (verification stays on).
+RUN_DIR=$(ls -dt runs/aiwf_medium_context_speech_nova_sonic_optimized/*amazon.nova-2-5-sonic* | head -1)
+SSL_CERT_FILE="$(uv run python -c 'import certifi; print(certifi.where())')" \
+  uv run python scripts/analyze_turn_metrics.py "$RUN_DIR"

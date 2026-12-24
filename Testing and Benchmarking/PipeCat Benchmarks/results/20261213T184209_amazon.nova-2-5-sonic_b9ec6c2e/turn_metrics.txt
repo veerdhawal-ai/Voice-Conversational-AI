@@ -1,0 +1,35 @@
+Loading transcript...
+Parsing log file...
+Detecting tags in WAV...
+Running Silero VAD...
+Greeting detected: bot started at 1056ms, before user ended at 16832ms
+Detecting audio overlaps...
+Checking alignment...
+==========================================================================================
+COMPREHENSIVE TURN METRICS ANALYSIS
+==========================================================================================
+Run: runs/aiwf_medium_context_speech_nova_sonic_optimized/20261213T184209_amazon.nova-2-5-sonic_b9ec6c2e
+Turns: 30, User segments: 30, Bot segments: 31
+Initial greeting: 1056ms - 11936ms (10880ms)
+
+------------------------------------------------------------------------------------------
+ALIGNMENT SANITY CHECK
+------------------------------------------------------------------------------------------
+✅ Alignment OK
+  Bot tags:  30 in log, 41 in WAV, 30 matched
+  Bot alignment: 12ms to 16ms (mean: 13.9ms)
+  User tags: 0 in log, 0 in WAV, 0 matched
+  Notes:
+    - WAV detected 11 unmatched bot tags at positions: [1015, 192940, 194785, 282655, 384625]...
+
+------------------------------------------------------------------------------------------
+SUMMARY STATISTICS
+------------------------------------------------------------------------------------------
+Metric               |     Median |       Mean |        Min |        Max
+---------------------+------------+------------+------------+-----------
+Server TTFB          |      254ms |      228ms |        1ms |      688ms
+Raw TTFB             |        N/A |        N/A |        N/A |        N/A
+Pipeline TTFB        |      852ms |      912ms |      487ms |     1402ms
+WAV V2V              |      992ms |     1050ms |      672ms |     1632ms
+Silent Pad (RMS)     |       40ms |       36ms |        0ms |       40ms
+Silent Pad (VAD)     |      145ms |      152ms |       59ms |      286ms
