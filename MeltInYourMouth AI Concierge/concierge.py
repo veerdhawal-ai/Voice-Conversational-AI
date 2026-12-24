@@ -25,6 +25,7 @@ import re
 import smtplib
 import time
 from email.mime.multipart import MIMEMultipart
+from pathlib import Path
 from email.mime.text import MIMEText
 
 import boto3
@@ -45,8 +46,9 @@ NOVA_2_5_SONIC_MODEL_ID = "amazon.nova-2-5-sonic"
 VOICE = "tiffany"
 REGION = os.getenv("AWS_DEFAULT_REGION", "us-east-1")
 
-KB_ID = os.getenv("KB_ID", "")
+KB_ID = os.getenv("KB_ID", "")  # Bedrock Knowledge Base; when unset, the local website index is used
 KB_REGION = os.getenv("KB_REGION", REGION)
+LOCAL_INDEX = Path(__file__).resolve().parent / "knowledge-base" / "website_index.json"
 KB_NUM_RESULTS = 3
 KB_MAX_CHARS = 3500  # Nova Sonic rejects oversized tool results ("Invalid input request")
 
@@ -116,11 +118,33 @@ def _retrieve(query: str) -> dict:
     raise last_error
 
 
+_local_index = None
+_embed_client = None
+
+
+def _search_local(query: str) -> list[str]:
+    """Search knowledge-base/website_index.json (built by build_local_index.py) with Titan v2 embeddings."""
+    global _local_index, _embed_client
+    if _local_index is None:
+        _local_index = json.loads(LOCAL_INDEX.read_text())
+        _embed_client = boto3.client("bedrock-runtime", region_name=REGION)
+    body = json.dumps({"inputText": query, "dimensions": _local_index["dimension"], "normalize": True})
+    resp = _embed_client.invoke_model(modelId=_local_index["model"], body=body)
+    q = json.loads(resp["body"].read())["embedding"]
+    scored = sorted(_local_index["chunks"], key=lambda c: -sum(a * b for a, b in zip(q, c["vector"])))
+    return [f"{c['text']}\n(Source: {c['url']})" for c in scored[:KB_NUM_RESULTS]]
+
+
+def _search_bedrock_kb(query: str) -> list[str]:
+    resp = _retrieve(query)
+    return [t for r in resp.get("retrievalResults", []) if (t := (r.get("content") or {}).get("text"))]
+
+
 @tool
 def search_bakery_info(query: str) -> dict:
-    """Look up facts about Melt In Your Mouth bakery: menu and flavors, prices, dietary options
-    (gluten-free, vegan), hours and locations, ordering and pickup, events and catering, FAQ,
-    and the bakery's story.
+    """Look up facts about Melt In Your Mouth bakery from its website: menu and flavors, prices,
+    dietary options (gluten-free, vegan), hours and locations, ordering, pickup and delivery,
+    custom orders, events and catering, holiday gift boxes, FAQ, and the bakery's story.
 
     Args:
         query: A short search phrase for the fact needed, e.g. 'cupcake prices' or 'Walpole pickup hours'.
@@ -128,22 +152,20 @@ def search_bakery_info(query: str) -> dict:
     Returns:
         A dict with the matching passages, or a message when nothing is found.
     """
-    if not KB_ID:
+    if not KB_ID and not LOCAL_INDEX.exists():
         return {"passages": [], "message": f"Bakery information is unavailable right now. Call {BAKERY_PHONE}."}
     try:
         t0 = time.perf_counter()
-        resp = _retrieve(query)
+        found = _search_bedrock_kb(query) if KB_ID else _search_local(query)
         passages, total = [], 0
-        for r in resp.get("retrievalResults", []):
-            text = (r.get("content") or {}).get("text")
-            if not text:
-                continue
+        for text in found:
             text = text[: max(0, KB_MAX_CHARS - total)]
             passages.append(text)
             total += len(text)
             if total >= KB_MAX_CHARS:
                 break
-        print(f"  [KB] {query!r}: {len(passages)} passage(s), {total} chars, {time.perf_counter() - t0:.2f}s")
+        source = "Bedrock KB" if KB_ID else "website index"
+        print(f"  [KB:{source}] {query!r}: {len(passages)} passage(s), {total} chars, {time.perf_counter() - t0:.2f}s")
         if not passages:
             return {"passages": [], "message": "No matching bakery information was found."}
         return {"passages": passages}
@@ -222,10 +244,10 @@ def check_delivery(address: str) -> dict:
         coords = json.loads(match.group())
         dist = _haversine_miles(BAKERY_LAT, BAKERY_LON, float(coords["lat"]), float(coords["lon"]))
         ok = dist <= DELIVERY_RADIUS_MILES
-        msg = (f"{address} is {dist:.1f} miles away, inside the delivery zone. Delivery fee is $5."
+        msg = (f"{address} is {dist:.1f} miles away, inside the owner's delivery zone. The delivery fee is $5."
                if ok else
-               f"{address} is {dist:.1f} miles away, outside the {DELIVERY_RADIUS_MILES:.0f}-mile zone. "
-               "Pickup is available at Boston Public Market or Walpole.")
+               f"{address} is {dist:.1f} miles away, outside the owner's {DELIVERY_RADIUS_MILES:.0f}-mile delivery zone. "
+               "The customer can order through DoorDash or Grubhub, or pick up at Boston Public Market or Walpole.")
         return {"deliverable": ok, "distance_miles": round(dist, 1), "message": msg}
     except Exception as e:
         return {"deliverable": None, "message": f"Could not check '{address}': {e}. Call {BAKERY_PHONE}."}
@@ -316,10 +338,17 @@ so keep them to one to three sentences unless the customer asks for more.
   781-929-1681.
 
 [ORDERS]
-- At a natural pause, ask whether the customer would like to place an order.
+- Offer to take an order once per call, at a natural pause after you have answered the customer's questions.
+  After that, wait for the customer to bring it up.
 - Collect, one or two items at a time: name, email, pickup or delivery, date and time, and the items.
 - For delivery, call check_delivery with the address before going further. If it is outside the zone,
-  offer pickup at Boston Public Market or Walpole.
+  offer DoorDash or Grubhub, or pickup at Boston Public Market or Walpole.
+
+[DELIVERY]
+There are two ways to get a delivery. Mention both when a customer asks about delivery:
+- The owner delivers orders placed through you within 10 miles of Boston Public Market, for a $5 fee.
+  check_delivery confirms whether an address is inside that zone.
+- DoorDash and Grubhub deliver orders placed on those apps.
 - Read the full order back. After the customer confirms it, call send_order.
 
 [EMAIL ADDRESSES]
@@ -334,7 +363,7 @@ so keep them to one to three sentences unless the customer asks for more.
 
 [FINAL CHECK]
 Before you speak, confirm:
-- Any bakery fact in the reply came from search_bakery_info.
+- Any bakery fact in the reply came from search_bakery_info or the [DELIVERY] section.
 - Any action you describe as done came back from a tool in this conversation.
 - The reply is short enough to say in a few seconds.
 """
@@ -366,8 +395,12 @@ async def main():
     print("=" * 60)
     print("  Melt In Your Mouth AI Concierge (Nova 2.5 Sonic + Strands)")
     print("=" * 60)
-    if not KB_ID:
-        print("  [KB] KB_ID is not set: bakery facts will be unavailable.")
+    if KB_ID:
+        print(f"  [KB] Using Bedrock Knowledge Base {KB_ID}")
+    elif LOCAL_INDEX.exists():
+        print("  [KB] Using the local website index (knowledge-base/website_index.json)")
+    else:
+        print("  [KB] No KB_ID and no local index: bakery facts will be unavailable.")
     if not (SMTP_USER and SMTP_PASSWORD and BAKERY_EMAIL):
         print("  [Email] SMTP_USER, SMTP_PASSWORD or BAKERY_EMAIL is not set: orders can't be emailed.")
 
