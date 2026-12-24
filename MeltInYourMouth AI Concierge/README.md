@@ -61,6 +61,11 @@ python3 "MeltInYourMouth AI Concierge/concierge.py"
 You also need `uvx` on your PATH for the AWS Location MCP server. Wear headphones, because echo cancellation is off.
 Without SMTP settings or `BAKERY_EMAIL`, the bot asks the customer to call to place the order.
 
+Order email uses Gmail SMTP on **port 465** (implicit TLS) by default, with a 20 s timeout. Many corporate networks
+and VPNs block outbound port 587. On this Mac's VPN, 587 timed out while 465 connected in 0.06 s. Set
+`SMTP_PORT=587` to use STARTTLS instead. Each order prints `[Order] Emailed ...` or `[Order] Email failed: ...`
+in the terminal.
+
 ## What changed in the migration
 - **Model:** Nova 2 Sonic is now Nova 2.5 Sonic. The voice is `tiffany` instead of `matthew`, and endpointing stays `MEDIUM`.
 - **API:** `strands.experimental.bidi` is now `strands.bidi`, and `BidiNovaSonicModel` is now `BedrockNovaSonicModel`. `BidiAudioIO` and `BidiTextIO` became `AudioIO` and `ConsoleIO`, and `end_conversation` replaces the removed `stop_conversation`.
@@ -82,7 +87,10 @@ notice, Kesar Pista, holiday gift box, and delivery apps.
 | Goodbye | `end_conversation` | Goodbye, then the session ended |
 
 An earlier run checked `check_delivery` with "one Kendall Square, Cambridge", which is inside the zone.
-Not tested: a full order with email, and the live mic path.
+
+**Live mic tests:**
+- **First call:** A full order (name, spelled email, pickup time, items, read-back, `send_order`) ran end to end. The program then crashed after the goodbye. `end_conversation` had called `agent.stop()` while the mic was still sending audio. It now signals `main()`, which cancels the run so cleanup stops the audio and the connection in order. A headless goodbye test shut down cleanly.
+- **Second call:** The order email failed with `[Errno 65] No route to host`, because port 587 is blocked (see Run). It's fixed by the 465 default. An SMTP login check on 465 was accepted. A full order email after that fix is not tested yet.
 
 ## Open issue
 The bot offers to take an order after every answer. Two prompt changes didn't stop it: "once per call" in the

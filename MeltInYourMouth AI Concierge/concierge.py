@@ -59,7 +59,9 @@ BAKERY_PHONE = "781-929-1681"
 
 BAKERY_EMAIL = os.getenv("BAKERY_EMAIL", "")
 SMTP_HOST = os.getenv("SMTP_HOST", "smtp.gmail.com")
-SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
+# 465 = implicit TLS (SMTPS). Many corporate networks and VPNs block outbound 587 and 25; set SMTP_PORT=587 for STARTTLS.
+SMTP_PORT = int(os.getenv("SMTP_PORT", "465"))
+SMTP_TIMEOUT_S = 20
 SMTP_USER = os.getenv("SMTP_USER", "")
 SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
 
@@ -293,9 +295,13 @@ def send_order(customer_name: str, customer_email: str, order_items: str,
         msg = MIMEMultipart("alternative")
         msg["Subject"], msg["From"], msg["To"] = subject, SMTP_USER, to
         msg.attach(MIMEText(body, "plain"))
-        with smtplib.SMTP(SMTP_HOST, SMTP_PORT) as s:
-            s.ehlo()
-            s.starttls()
+        if SMTP_PORT == 465:
+            server = smtplib.SMTP_SSL(SMTP_HOST, SMTP_PORT, timeout=SMTP_TIMEOUT_S)
+        else:
+            server = smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=SMTP_TIMEOUT_S)
+            server.ehlo()
+            server.starttls()
+        with server as s:
             s.login(SMTP_USER, SMTP_PASSWORD)
             s.sendmail(SMTP_USER, to, msg.as_string())
 
@@ -303,8 +309,10 @@ def send_order(customer_name: str, customer_email: str, order_items: str,
         _send(BAKERY_EMAIL, f"New Order from {customer_name}", summary)
         _send(customer_email, "Your order at Melt In Your Mouth Bakery",
               f"Hi {customer_name},\n\nThank you! Here's your order:\n{summary}\n-- Melt In Your Mouth Boston Bakery")
+        print(f"  [Order] Emailed the bakery ({BAKERY_EMAIL}) and the customer ({customer_email})")
         return {"status": "success", "message": f"Order placed. A confirmation was sent to {customer_email}."}
     except Exception as e:
+        print(f"  [Order] Email failed: {type(e).__name__}: {e}")
         return {"status": "error", "message": f"The order email failed: {e}"}
 
 
@@ -312,13 +320,17 @@ def send_order(customer_name: str, customer_email: str, order_items: str,
 # ENDING THE CALL
 # ---------------------------------------------------------
 _agent: BidiAgent | None = None
+# Set by end_conversation; main() then cancels agent.run(), whose cleanup stops the audio and the
+# connection in order. Calling agent.stop() from inside a tool instead races the mic input loop.
+_end_requested: asyncio.Event | None = None
+END_DELAY_S = 3  # let the goodbye finish playing
 
 
 @tool
 async def end_conversation() -> str:
     """End the call. Use after the customer says goodbye or has nothing else."""
-    if _agent is not None:
-        asyncio.get_running_loop().call_later(3, lambda: asyncio.ensure_future(_agent.stop()))
+    if _end_requested is not None:
+        asyncio.get_running_loop().call_later(END_DELAY_S, _end_requested.set)
     return "The call will end after your goodbye."
 
 
@@ -391,7 +403,7 @@ def build_agent() -> BidiAgent:
 
 
 async def main():
-    global _agent
+    global _agent, _end_requested
     print("=" * 60)
     print("  Melt In Your Mouth AI Concierge (Nova 2.5 Sonic + Strands)")
     print("=" * 60)
@@ -414,9 +426,19 @@ async def main():
     audio_io = AudioIO(**audio_config)
 
     _agent = build_agent()
+    _end_requested = asyncio.Event()
     print("\nReady! Speak into your mic or type and press Enter. Say 'goodbye' to end.\n")
+    run_task = asyncio.create_task(
+        _agent.run(inputs=[audio_io.input(), console.input()], outputs=[audio_io.output(), console.output()]))
+    end_task = asyncio.create_task(_end_requested.wait())
     try:
-        await _agent.run(inputs=[audio_io.input(), console.input()], outputs=[audio_io.output(), console.output()])
+        done, _ = await asyncio.wait({run_task, end_task}, return_when=asyncio.FIRST_COMPLETED)
+        if end_task in done:
+            run_task.cancel()
+            await asyncio.gather(run_task, return_exceptions=True)
+        else:
+            end_task.cancel()
+            run_task.result()  # surface any error from the session
     finally:
         if _mcp_client is not None:
             try:
