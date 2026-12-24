@@ -1,0 +1,4 @@
+strands-agents[bidi,bidi-io,bidi-pyaudio]>=1.59.0
+mcp>=1.0
+boto3
+pyaudio>=0.2.13

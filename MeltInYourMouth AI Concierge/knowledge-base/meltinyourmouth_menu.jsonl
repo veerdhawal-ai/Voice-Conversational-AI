@@ -1,0 +1,46 @@
+{"category":"Cupcakes & Cakes","subcategory":"Everyday Favorites","name":"Sweet Harmony","description":"Vanilla cake with smooth chocolate buttercream","dietary":[]}
+{"category":"Cupcakes & Cakes","subcategory":"Everyday Favorites","name":"Berry in Love","description":"Vanilla cake with fresh strawberry buttercream","dietary":[]}
+{"category":"Cupcakes & Cakes","subcategory":"Everyday Favorites","name":"Sprinkle Me Happy","description":"Vanilla cake with rainbow sprinkles and vanilla buttercream","dietary":[]}
+{"category":"Cupcakes & Cakes","subcategory":"Everyday Favorites","name":"Death by Chocolate","description":"Chocolate cake with rich chocolate buttercream","dietary":[]}
+{"category":"Cupcakes & Cakes","subcategory":"Everyday Favorites","name":"Cookies & Dream","description":"Chocolate cake topped with cookie crumble frosting","dietary":[]}
+{"category":"Cupcakes & Cakes","subcategory":"Everyday Favorites","name":"Mocha Buzz","description":"Chocolate cake with coffee buttercream","dietary":[]}
+{"category":"Cupcakes & Cakes","subcategory":"Everyday Favorites","name":"Raspberry Reverie","description":"Chocolate cake with raspberry buttercream","dietary":[]}
+{"category":"Cupcakes & Cakes","subcategory":"Everyday Favorites","name":"Choco PB Bliss","description":"Chocolate cake with peanut butter buttercream","dietary":[]}
+
+{"category":"Cupcakes & Cakes","subcategory":"Specialty Flavors","name":"Caramel Obsession","description":"Vanilla cake with salted caramel buttercream","dietary":[]}
+{"category":"Cupcakes & Cakes","subcategory":"Specialty Flavors","name":"Rose & Cardamom Affair","description":"Rosewater and cardamom flavored cake","dietary":[]}
+{"category":"Cupcakes & Cakes","subcategory":"Specialty Flavors","name":"Kesar Pista","description":"Saffron cake with pistachio crunch","dietary":[]}
+{"category":"Cupcakes & Cakes","subcategory":"Specialty Flavors","name":"Island Sunshine","description":"Lemon cake with coconut buttercream","dietary":[]}
+
+{"category":"Cupcakes & Cakes","subcategory":"Seasonal","name":"Lemon Raspberry Bloom","description":"Lemon cake with raspberry buttercream","dietary":["seasonal"]}
+{"category":"Cupcakes & Cakes","subcategory":"Seasonal","name":"Campfire Night","description":"Chocolate cake with graham crumble and marshmallow","dietary":["seasonal"]}
+{"category":"Cupcakes & Cakes","subcategory":"Seasonal","name":"Apple Harvest","description":"Spiced apple cake with salted caramel buttercream","dietary":["seasonal"]}
+{"category":"Cupcakes & Cakes","subcategory":"Seasonal","name":"Pumpkin Maple Magic","description":"Pumpkin cake with maple cream cheese frosting","dietary":["seasonal"]}
+{"category":"Cupcakes & Cakes","subcategory":"Seasonal","name":"Pumpkin Spice Latte","description":"Pumpkin cake with coffee buttercream","dietary":["seasonal"]}
+{"category":"Cupcakes & Cakes","subcategory":"Seasonal","name":"Hot Chocolate Dream","description":"Chocolate cake with marshmallow topping","dietary":["seasonal"]}
+{"category":"Cupcakes & Cakes","subcategory":"Seasonal","name":"The Merry Nog","description":"Eggnog cake with vanilla nutmeg swirl","dietary":["seasonal"]}
+
+{"category":"Cake Only","name":"Black Forest","description":"Chocolate cake with cherry syrup and compote, topped with buttercream and ganache","dietary":[]}
+{"category":"Cake Only","name":"Turtle Cake","description":"Chocolate cake with caramel, ganache and pecans","dietary":[]}
+
+{"category":"GF & Vegan","name":"Sweet Harmony","description":"Vanilla cake with chocolate buttercream","dietary":["GF","V"]}
+{"category":"GF & Vegan","name":"Berry in Love","description":"Vanilla cake with strawberry buttercream","dietary":["GF"]}
+{"category":"GF & Vegan","name":"Death by Chocolate","description":"Chocolate cake with chocolate buttercream","dietary":["GF","V"]}
+{"category":"GF & Vegan","name":"Caramel Obsession","description":"Vanilla cake with caramel buttercream","dietary":["GF"]}
+{"category":"GF & Vegan","name":"Raspberry Reverie","description":"Chocolate cake with raspberry buttercream","dietary":["GF"]}
+{"category":"GF & Vegan","name":"Choco PB Bliss","description":"Chocolate cake with peanut butter buttercream","dietary":["GF"]}
+{"category":"GF & Vegan","name":"Rose & Cardamom Affair","description":"Rose and cardamom cake","dietary":["GF","V"]}
+
+{"category":"Coffee & Mini Loaf Cakes","name":"Cinnamon Walnut","description":"Cinnamon cake with walnuts","dietary":[]}
+{"category":"Coffee & Mini Loaf Cakes","name":"Pumpkin Espresso Bundt Cake","description":"Pumpkin cake with espresso","dietary":[]}
+{"category":"Coffee & Mini Loaf Cakes","name":"Rose Cardamom Pistachio","description":"Rose, cardamom and pistachio cake","dietary":[]}
+{"category":"Coffee & Mini Loaf Cakes","name":"Cranberry Orange","description":"Cranberry cake with orange zest","dietary":[]}
+{"category":"Coffee & Mini Loaf Cakes","name":"Lemon Ginger","description":"Lemon cake with ginger","dietary":[]}
+{"category":"Coffee & Mini Loaf Cakes","name":"Blueberry","description":"Blueberry loaf cake","dietary":[]}
+
+{"category":"Pricing","type":"Cupcakes","details":"Everyday Favorites $4 each, $23/6 pack, $44/dozen"}
+{"category":"Pricing","type":"Cupcakes","details":"Specialty & Seasonal $4.50 each, $26/6 pack, $52/dozen"}
+{"category":"Pricing","type":"Cakes","details":"6 inch starts at $50, 8 inch $72, 10 inch $105"}
+{"category":"Pricing","type":"Cakes","details":"Sheet cakes start at $150"}
+{"category":"Pricing","type":"GF & Vegan","details":"GF $54/dozen, Vegan $60/dozen"}
+{"category":"Pricing","type":"Coffee Cakes","details":"$38 per 10 inch cake"}
