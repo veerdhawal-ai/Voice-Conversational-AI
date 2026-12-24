@@ -2,3 +2,6 @@ aiewf-eval/
 *.wav
 run1.log
 run1.pid
+judge*.log
+judge*.pid
+judge_started_utc.txt
