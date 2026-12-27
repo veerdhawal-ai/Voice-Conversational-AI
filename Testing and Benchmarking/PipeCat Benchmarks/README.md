@@ -12,6 +12,13 @@ speech-to-speech benchmark. The harness runs Sonic through Pipecat.
 
 The intervals overlap, so strict quality reproduces.
 
+**Worked example:** [`attempt_04/conversation.html`](results/cohort-nova25-optimized-20261224-c4/conversations/attempt_04/conversation.html)
+shows one judged conversation: all 30 turns with expected versus observed answers and tool calls, the four
+scores, and the judge's reasoning. Failed turns (4, 24 and 29) are in red. GitHub shows HTML as source, so open it
+through [htmlpreview](https://htmlpreview.github.io/?https://github.com/veerdhawal-ai/Voice-Conversational-AI/blob/main/Testing%20and%20Benchmarking/PipeCat%20Benchmarks/results/cohort-nova25-optimized-20261224-c4/conversations/attempt_04/conversation.html)
+or download it. To render another conversation:
+`python3 render_conversation.py results/cohort-nova25-optimized-20261224-c4/conversations/attempt_NN`.
+
 ## Files
 | File | What it is |
 |---|---|
@@ -20,6 +27,7 @@ The intervals overlap, so strict quality reproduces.
 | `run_cohort.py` | Runs N complete conversations with bounded concurrency, following the PR's protocol |
 | `score_cohort.py` | Judges every conversation, runs the waveform analysis, and aggregates with a conversation-bootstrap interval |
 | `judge_on_bedrock.py` | Runs the repo's own judge against Opus 5.5 on Amazon Bedrock instead of the Anthropic API |
+| `render_conversation.py` | Renders one judged conversation as an HTML page, with failed turns in red |
 | `run_pr20_benchmark.sh` | Clones the repo at the PR head and runs one conversation |
 
 The `aiewf-eval/` clone, the recordings (`conversation.wav`, about 46 MB each), run logs and scratch files are git-ignored.
