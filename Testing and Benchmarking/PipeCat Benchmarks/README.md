@@ -14,9 +14,13 @@ The intervals overlap, so strict quality reproduces.
 
 **Worked example:** [`attempt_04/conversation.html`](results/cohort-nova25-optimized-20261224-c4/conversations/attempt_04/conversation.html)
 shows one judged conversation: all 30 turns with expected versus observed answers and tool calls, the four
-scores, and the judge's reasoning. Failed turns (4, 24 and 29) are in red. GitHub shows HTML as source, so open it
-through [htmlpreview](https://htmlpreview.github.io/?https://github.com/veerdhawal-ai/Voice-Conversational-AI/blob/main/Testing%20and%20Benchmarking/PipeCat%20Benchmarks/results/cohort-nova25-optimized-20261224-c4/conversations/attempt_04/conversation.html)
-or download it. To render another conversation:
+scores, and the judge's reasoning. Failed turns (4, 24 and 29) are in red.
+
+**[Open the example in your browser](https://raw.githack.com/veerdhawal-ai/Voice-Conversational-AI/main/Testing%20and%20Benchmarking/PipeCat%20Benchmarks/results/cohort-nova25-optimized-20261224-c4/conversations/attempt_04/conversation.html)**
+
+GitHub shows HTML files as source, so that link goes through raw.githack, which serves the page as a web page.
+[htmlpreview](https://htmlpreview.github.io/?https://github.com/veerdhawal-ai/Voice-Conversational-AI/blob/main/Testing%20and%20Benchmarking/PipeCat%20Benchmarks/results/cohort-nova25-optimized-20261224-c4/conversations/attempt_04/conversation.html)
+is an alternative. To render another conversation:
 `python3 render_conversation.py results/cohort-nova25-optimized-20261224-c4/conversations/attempt_NN`.
 
 ## Files
