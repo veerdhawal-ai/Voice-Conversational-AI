@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Conversational AI: Nova 2.5 Sonic with Strands and Pipecat</title>
+<style>
+  :root { --ink: #1f2328; --muted: #57606a; --line: #d0d7de; --bg: #f6f8fa; --accent: #0969da; --ok: #1a7f37; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); }
+  header { background: #24292f; color: #fff; padding: 28px 24px; }
+  header h1 { margin: 0 0 6px; font-size: 26px; }
+  header p { margin: 0; color: #d0d7de; max-width: 900px; }
+  main { max-width: 1040px; margin: 0 auto; padding: 8px 24px 48px; }
+  h2 { margin-top: 36px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: 20px; }
+  h3 { margin: 22px 0 6px; font-size: 17px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { background: var(--bg); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--bg); }
+  .tree { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px;
+          font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; overflow-x: auto; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 4px 18px 14px; margin: 18px 0; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 10px; background: #ddf4ff;
+         color: #0550ae; margin-right: 4px; }
+  .tag.todo { background: #fff8c5; color: #7d4e00; }
+  .result { color: var(--ok); font-weight: 600; }
+  .links a { margin-right: 14px; white-space: nowrap; }
+  footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); margin-top: 40px; padding-top: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Voice Conversational AI</h1>
+  <p>Speech-to-speech voice agents built on <b>Amazon Nova 2.5 Sonic</b> with two frameworks, <b>Strands</b> and
+  <b>Pipecat</b>, plus the test harnesses and benchmark results used to evaluate them.</p>
+</header>
+<main>
+
+<h2>What's in this repo</h2>
+<table>
+  <tr><th>Folder</th><th>What it is</th><th>Status</th></tr>
+  <tr><td><a href="#basic-integration">Basic Integration</a></td>
+      <td>Two minimal voice chatbots on Nova 2.5 Sonic: one on the Strands BidiAgent, one on Pipecat</td>
+      <td><span class="tag">working</span></td></tr>
+  <tr><td><a href="#concierge">MeltInYourMouth AI Concierge</a></td>
+      <td>A full voice concierge for a Boston bakery: website knowledge, delivery-zone check, order emails</td>
+      <td><span class="tag">working</span></td></tr>
+  <tr><td><a href="#basic-testing">Testing and Benchmarking / Basic Testing</a></td>
+      <td>A headless harness that runs the same spoken scenarios against both chatbots</td>
+      <td><span class="tag">run</span></td></tr>
+  <tr><td><a href="#pipecat-benchmarks">Testing and Benchmarking / PipeCat Benchmarks</a></td>
+      <td>A reproduction of the aiewf-eval Nova 2.5 Sonic benchmark (PR #20): 25 conversations, judged by Opus 5.5</td>
+      <td><span class="tag">run</span></td></tr>
+  <tr><td><a href="#cekura">Testing and Benchmarking / Cekura Benchmarking</a></td>
+      <td>Setup for Cekura's real-caller speech-to-speech benchmark</td>
+      <td><span class="tag todo">prepared, not run</span></td></tr>
+</table>
+
+<h2>Repository structure</h2>
+<div class="tree">Voice-Conversational-AI/
+├── index.html                          this page
+├── Basic Integration/
+│   ├── StrandsSonicIntegration.py      Strands BidiAgent voice chatbot
+│   └── PipecatSonicIntegration.py      Pipecat voice chatbot
+├── MeltInYourMouth AI Concierge/
+│   ├── concierge.py                    the bakery voice concierge
+│   ├── README.md
+│   └── knowledge-base/
+│       ├── fetch_website.py            downloads the bakery website text
+│       ├── website/*.txt               11 website pages
+│       ├── build_local_index.py        Titan v2 embeddings → website_index.json
+│       └── build_knowledge_base.py     optional Bedrock Knowledge Base (S3 Vectors)
+└── Testing and Benchmarking/
+    ├── Basic Testing/                  scenario harness for both chatbots
+    │   ├── run_benchmark.py, report.py, scenarios.json, backends/
+    │   └── results/report.md
+    ├── PipeCat Benchmarks/             aiewf-eval PR #20 reproduction
+    │   ├── README.md                   how the test and the judge work
+    │   ├── REPORT_*.md                 timestamped reports
+    │   ├── run_cohort.py, score_cohort.py, judge_on_bedrock.py, render_conversation.py
+    │   └── results/                    per-conversation transcripts, scores, judge reasoning
+    └── Cekura Benchmarking/
+        └── README.md                   prerequisites and plan</div>
+
+<div class="card" id="basic-integration">
+  <h3>Basic Integration</h3>
+  <p>Two small voice chatbots that chat, tell jokes, share fun facts and give the time. Both use
+  <code>amazon.nova-2-5-sonic</code> with the <code>tiffany</code> voice and the same system prompt, tuned for
+  Nova 2.5 Sonic.</p>
+  <table>
+    <tr><th>File</th><th>Framework</th><th>How it's wired</th></tr>
+    <tr><td><a href="https://github.com/veerdhawal-ai/Voice-Conversational-AI/blob/main/Basic%20Integration/StrandsSonicIntegration.py">StrandsSonicIntegration.py</a></td>
+        <td>Strands BidiAgent (GA <code>strands.bidi</code> API)</td><td>Agent with Python tools; Strands handles mic, speaker and the Sonic stream</td></tr>
+    <tr><td><a href="https://github.com/veerdhawal-ai/Voice-Conversational-AI/blob/main/Basic%20Integration/PipecatSonicIntegration.py">PipecatSonicIntegration.py</a></td>
+        <td>Pipecat <code>AWSNovaSonicLLMService</code></td><td>Frame pipeline: local audio in, context aggregators, Sonic, audio out</td></tr>
+  </table>
+</div>
+
+<div class="card" id="concierge">
+  <h3>MeltInYourMouth AI Concierge</h3>
+  <p>A voice concierge for <a href="https://www.meltinyourmouthboston.com/">Melt In Your Mouth Boston Bakery</a>
+  on Nova 2.5 Sonic and the Strands BidiAgent. It answers from the bakery's website, checks whether an address is
+  inside the owner's 10-mile delivery zone, and emails confirmed orders to the bakery and the customer.</p>
+  <table>
+    <tr><th>Tool</th><th>What it does</th></tr>
+    <tr><td><code>search_bakery_info</code></td><td>Searches 62 chunks of the website text with Titan Text Embeddings v2</td></tr>
+    <tr><td><code>check_delivery</code></td><td>A Nova Lite sub-agent geocodes the address through the AWS Location MCP server</td></tr>
+    <tr><td><code>send_order</code></td><td>Emails the order over SMTP (port 465)</td></tr>
+    <tr><td><code>end_conversation</code></td><td>Ends the call after the goodbye</td></tr>
+  </table>
+  <p class="links"><a href="https://github.com/veerdhawal-ai/Voice-Conversational-AI/blob/main/MeltInYourMouth%20AI%20Concierge/README.md">README</a>
+  <a href="https://github.com/veerdhawal-ai/Voice-Conversational-AI/blob/main/MeltInYourMouth%20AI%20Concierge/concierge.py">concierge.py</a>
+  <a href="https://github.com/veerdhawal-ai/Voice-Conversational-AI/tree/main/MeltInYourMouth%20AI%20Concierge/knowledge-base">knowledge-base/</a></p>
+</div>
+
+<div class="card" id="basic-testing">
+  <h3>Testing and Benchmarking / Basic Testing</h3>
+  <p>Synthesizes 7 spoken test questions with macOS <code>say</code>, streams them to both chatbots in real time,
+  and scores time to first audio, transcription accuracy, tool choice and brevity.</p>
+  <table>
+    <tr><th></th><th>Strands</th><th>Pipecat</th></tr>
+    <tr><td>Turns passed</td><td class="result">14/14</td><td class="result">14/14</td></tr>
+    <tr><td>Tool-call accuracy</td><td>100%</td><td>100%</td></tr>
+    <tr><td>Time to first audio, median / 95th percentile</td><td>1.29 s / 1.67 s</td><td>1.19 s / 1.57 s</td></tr>
+  </table>
+  <p class="links"><a href="https://github.com/veerdhawal-ai/Voice-Conversational-AI/blob/main/Testing%20and%20Benchmarking/Basic%20Testing/README.md">README</a>
+  <a href="https://github.com/veerdhawal-ai/Voice-Conversational-AI/blob/main/Testing%20and%20Benchmarking/Basic%20Testing/results/report.md">Report</a></p>
+</div>
+
+<div class="card" id="pipecat-benchmarks">
+  <h3>Testing and Benchmarking / PipeCat Benchmarks</h3>
+  <p>Reproduces <a href="https://github.com/kwindla/aiewf-eval/pull/20">kwindla/aiewf-eval PR #20</a>: 25 scripted
+  30-turn conversations with Nova 2.5 Sonic, judged turn by turn by Claude Opus 5.5 on Amazon Bedrock.</p>
+  <table>
+    <tr><th></th><th>This run</th><th>PR #20</th></tr>
+    <tr><td>Strict pass</td><td class="result">96.7% (725/750), 95% interval 95.6–97.7%</td><td>97.7% (733/750), 96.5–98.8%</td></tr>
+    <tr><td>Non-tool median latency / tool mean latency</td><td>960 ms / 1189 ms</td><td>1088 ms / 1412 ms</td></tr>
+    <tr><td>Most common failure</td><td colspan="2">Turn 24: says the vote was recorded without calling <code>vote_for_session</code> (13/25 here, 8/25 in the PR)</td></tr>
+  </table>
+  <p class="links"><a href="Testing%20and%20Benchmarking/PipeCat%20Benchmarks/results/cohort-nova25-optimized-20261224-c4/conversations/attempt_04/conversation.html"><b>Worked example: one judged conversation</b></a>
+  <a href="https://github.com/veerdhawal-ai/Voice-Conversational-AI/blob/main/Testing%20and%20Benchmarking/PipeCat%20Benchmarks/README.md">How the test and judge work</a>
+  <a href="https://github.com/veerdhawal-ai/Voice-Conversational-AI/blob/main/Testing%20and%20Benchmarking/PipeCat%20Benchmarks/REPORT_20261227T010552Z.md">Full cohort report</a>
+  <a href="https://github.com/veerdhawal-ai/Voice-Conversational-AI/tree/main/Testing%20and%20Benchmarking/PipeCat%20Benchmarks/results">Results</a></p>
+</div>
+
+<div class="card" id="cekura">
+  <h3>Testing and Benchmarking / Cekura Benchmarking</h3>
+  <p>Setup for <a href="https://github.com/cekura-ai/cekura-bench/blob/main/s2s-human-bench/README.md">Cekura's
+  real-caller benchmark</a>, which scores runs exported from the Cekura platform. It needs a Cekura account and
+  a hosted bot, so nothing has been run yet.</p>
+  <p class="links"><a href="https://github.com/veerdhawal-ai/Voice-Conversational-AI/blob/main/Testing%20and%20Benchmarking/Cekura%20Benchmarking/README.md">README: prerequisites and plan</a></p>
+</div>
+
+<h2>Shared setup</h2>
+<table>
+  <tr><th>Item</th><th>Value</th></tr>
+  <tr><td>Speech-to-speech model</td><td><code>amazon.nova-2-5-sonic</code> on Amazon Bedrock, <code>us-east-1</code></td></tr>
+  <tr><td>Strands</td><td><code>strands-agents</code> 1.59 or later (GA <code>strands.bidi</code> API), Python 3.12+</td></tr>
+  <tr><td>Pipecat</td><td><code>pipecat-ai</code> 1.13 or later (<code>AWSNovaSonicLLMService</code>)</td></tr>
+  <tr><td>Credentials</td><td>AWS keys in a local <code>AWS credentials.sh</code>, which is git-ignored and never committed</td></tr>
+</table>
+
+<footer>
+  Source: <a href="https://github.com/veerdhawal-ai/Voice-Conversational-AI">github.com/veerdhawal-ai/Voice-Conversational-AI</a>.
+  This page is served by GitHub Pages from the <code>main</code> branch.
+</footer>
+</main>
+</body>
+</html>
