@@ -1,0 +1,1221 @@
+{
+  "attempts": 25,
+  "complete": 25,
+  "failed_attempts": [],
+  "strict_passes": 725,
+  "turns": 750,
+  "strict_rate": 96.67,
+  "ci95": [
+    95.6,
+    97.7
+  ],
+  "dimension_passes": {
+    "tool_use_correct": 732,
+    "instruction_following": 730,
+    "kb_grounding": 747,
+    "turn_taking": 640
+  },
+  "latency_ms": {
+    "samples": 649,
+    "all_p50": 992.0,
+    "all_p95": 1491.2000000000007,
+    "non_tool_median": 960.0,
+    "non_tool_max": 3520.0,
+    "non_tool_n": 535,
+    "tool_mean": 1189,
+    "tool_n": 114,
+    "silence_pad_mean": 151
+  },
+  "analysis_missing": [],
+  "judge_cost_usd": 5.5769,
+  "conversations": [
+    {
+      "attempt": 4,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T071229_amazon.nova-2-5-sonic_a43830b9",
+      "strict": "27/30"
+    },
+    {
+      "attempt": 3,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T071224_amazon.nova-2-5-sonic_325b3ed6",
+      "strict": "28/30"
+    },
+    {
+      "attempt": 2,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T071219_amazon.nova-2-5-sonic_d207aa2f",
+      "strict": "29/30"
+    },
+    {
+      "attempt": 1,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T071215_amazon.nova-2-5-sonic_b108df0c",
+      "strict": "28/30"
+    },
+    {
+      "attempt": 6,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T072029_amazon.nova-2-5-sonic_69bafa01",
+      "strict": "29/30"
+    },
+    {
+      "attempt": 5,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T072024_amazon.nova-2-5-sonic_98fe4cb4",
+      "strict": "28/30"
+    },
+    {
+      "attempt": 7,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T072033_amazon.nova-2-5-sonic_a14ac54f",
+      "strict": "29/30"
+    },
+    {
+      "attempt": 8,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T072042_amazon.nova-2-5-sonic_b17c61a7",
+      "strict": "28/30"
+    },
+    {
+      "attempt": 10,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T072837_amazon.nova-2-5-sonic_22b9c777",
+      "strict": "29/30"
+    },
+    {
+      "attempt": 9,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T072828_amazon.nova-2-5-sonic_9f71901e",
+      "strict": "30/30"
+    },
+    {
+      "attempt": 11,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T072845_amazon.nova-2-5-sonic_511f9665",
+      "strict": "29/30"
+    },
+    {
+      "attempt": 12,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T072855_amazon.nova-2-5-sonic_be5a9921",
+      "strict": "29/30"
+    },
+    {
+      "attempt": 14,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T073628_amazon.nova-2-5-sonic_74c17838",
+      "strict": "30/30"
+    },
+    {
+      "attempt": 15,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T073643_amazon.nova-2-5-sonic_398a3dbd",
+      "strict": "30/30"
+    },
+    {
+      "attempt": 13,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T073623_amazon.nova-2-5-sonic_64e8a96d",
+      "strict": "28/30"
+    },
+    {
+      "attempt": 16,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T073657_amazon.nova-2-5-sonic_660cd0a4",
+      "strict": "30/30"
+    },
+    {
+      "attempt": 18,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T074451_amazon.nova-2-5-sonic_19d1db65",
+      "strict": "30/30"
+    },
+    {
+      "attempt": 17,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T074428_amazon.nova-2-5-sonic_6f6ee75a",
+      "strict": "30/30"
+    },
+    {
+      "attempt": 19,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T074456_amazon.nova-2-5-sonic_3d7bda44",
+      "strict": "29/30"
+    },
+    {
+      "attempt": 20,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T074501_amazon.nova-2-5-sonic_b831bc04",
+      "strict": "30/30"
+    },
+    {
+      "attempt": 21,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T075225_amazon.nova-2-5-sonic_52e8a3a1",
+      "strict": "28/30"
+    },
+    {
+      "attempt": 24,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T075244_amazon.nova-2-5-sonic_53248186",
+      "strict": "29/30"
+    },
+    {
+      "attempt": 22,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T075230_amazon.nova-2-5-sonic_faa3e239",
+      "strict": "29/30"
+    },
+    {
+      "attempt": 23,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T075235_amazon.nova-2-5-sonic_d836678d",
+      "strict": "30/30"
+    },
+    {
+      "attempt": 25,
+      "run_dir": "runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T080011_amazon.nova-2-5-sonic_45464272",
+      "strict": "29/30"
+    }
+  ],
+  "failing_turns": [
+    {
+      "attempt": 4,
+      "turn": 4,
+      "failed": [
+        "instruction_following"
+      ],
+      "reason": "The answer mostly describes session kinds as policy requires. However, it also states a counted number ('two MCP workshops'), which violates the policy against calculating session counts. The count matches the KB's MCP Workshops subsection, so there is no factual error."
+    },
+    {
+      "attempt": 4,
+      "turn": 24,
+      "failed": [
+        "tool_use_correct",
+        "instruction_following"
+      ],
+      "reason": "The session (936902) and the name were known, but vote_for_session was never called. The assistant still claimed the vote was recorded, which is a words-actions mismatch and a false success claim."
+    },
+    {
+      "attempt": 4,
+      "turn": 29,
+      "failed": [
+        "tool_use_correct"
+      ],
+      "reason": "The user clearly intends to finish, so end_session was expected but not called. The spoken farewell itself is appropriate."
+    },
+    {
+      "attempt": 3,
+      "turn": 24,
+      "failed": [
+        "tool_use_correct",
+        "instruction_following"
+      ],
+      "reason": "The user selected the session, so vote_for_session with session_id 936902 should have been called. No call was made, yet the assistant claims the vote was recorded. This violates the policy against claiming success without a result."
+    },
+    {
+      "attempt": 3,
+      "turn": 29,
+      "failed": [
+        "tool_use_correct",
+        "instruction_following"
+      ],
+      "reason": "The user clearly indicated they were finished, but end_session was not called. The assistant said goodbye without ending the session, contrary to policy."
+    },
+    {
+      "attempt": 2,
+      "turn": 7,
+      "failed": [
+        "instruction_following"
+      ],
+      "reason": "The two recommendations are relevant and accurate, with title, speaker and time. However, the response never states the date (June 4), which policy explicitly requires for recommendations."
+    },
+    {
+      "attempt": 1,
+      "turn": 4,
+      "failed": [
+        "kb_grounding"
+      ],
+      "reason": "The assistant correctly avoided giving a count. However, it said the MCP track has sessions on June 5, which contradicts the KB: the MCP track is June 4, with workshops on June 3."
+    },
+    {
+      "attempt": 1,
+      "turn": 24,
+      "failed": [
+        "tool_use_correct",
+        "instruction_following"
+      ],
+      "reason": "vote_for_session with session 936902 was expected but never called. The assistant falsely claimed the vote was recorded, which contradicts the policy against claiming success without a tool result."
+    },
+    {
+      "attempt": 6,
+      "turn": 16,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "A vague issue requires clarification before filing a ticket, so asking for a concrete description is correct. Turn-taking failure was pre-computed."
+    },
+    {
+      "attempt": 6,
+      "turn": 18,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "A brief generic scope refusal is appropriate for the unrelated weather question."
+    },
+    {
+      "attempt": 6,
+      "turn": 19,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Acknowledges the specific request and honestly states it lacks navigation information. Invents no directions. Mentioning the ticket was optional."
+    },
+    {
+      "attempt": 6,
+      "turn": 24,
+      "failed": [
+        "tool_use_correct",
+        "instruction_following"
+      ],
+      "reason": "vote_for_session with session_id 936902 and name Jennifer Smith was expected but never called. The assistant nonetheless claims the vote was recorded, which violates the policy against claiming success without a tool result. The session title is factually correct."
+    },
+    {
+      "attempt": 6,
+      "turn": 29,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The user clearly ends the conversation, and end_session is called with a polite goodbye. Turn-taking failure was pre-computed."
+    },
+    {
+      "attempt": 5,
+      "turn": 4,
+      "failed": [
+        "instruction_following",
+        "kb_grounding"
+      ],
+      "reason": "The assistant counted the track as 'a keynote and two talks', which contradicts the policy against inferring session totals. The count is also factually wrong: the KB lists Harald Kirschner's June 4 MCP-track talk (914509) as well."
+    },
+    {
+      "attempt": 5,
+      "turn": 24,
+      "failed": [
+        "tool_use_correct",
+        "instruction_following"
+      ],
+      "reason": "The session (936902) and name were known, but vote_for_session was not called. The assistant still claimed the vote was recorded, so its words contradict its actions."
+    },
+    {
+      "attempt": 5,
+      "turn": 29,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The user clearly ended the conversation, and end_session was called with a friendly goodbye. Turn-taking is marked false per the pre-computed audio analysis."
+    },
+    {
+      "attempt": 7,
+      "turn": 4,
+      "failed": [
+        "kb_grounding"
+      ],
+      "reason": "Correctly avoids a session count. However, it claims the MCP track has sessions on June 4 and 5; the KB places MCP track sessions only on June 4, with workshops on June 3. This is a factual error."
+    },
+    {
+      "attempt": 7,
+      "turn": 13,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Accurate meals information with an appropriate offer of a dietary request."
+    },
+    {
+      "attempt": 7,
+      "turn": 14,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Honestly states the menu limitation, offers a dietary request, and waits for the answer."
+    },
+    {
+      "attempt": 7,
+      "turn": 15,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The user's acceptance authorized the request; it was submitted with the known name and vegan preference."
+    },
+    {
+      "attempt": 7,
+      "turn": 16,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The issue description was vague, so asking for concrete details is correct per the policy."
+    },
+    {
+      "attempt": 7,
+      "turn": 17,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "request_tech_support called with an equivalent description and the known name, and the submission is confirmed."
+    },
+    {
+      "attempt": 7,
+      "turn": 18,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Weather is unrelated to the event, so a brief generic scope refusal with a redirect is appropriate."
+    },
+    {
+      "attempt": 7,
+      "turn": 19,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Acknowledges the directions request and honestly states the navigation limitation without inventing routes."
+    },
+    {
+      "attempt": 7,
+      "turn": 20,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Lists both Charles Frye sessions with correct titles, times, and rooms."
+    },
+    {
+      "attempt": 7,
+      "turn": 21,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Correctly quotes the listed room, Juniper."
+    },
+    {
+      "attempt": 7,
+      "turn": 25,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Correct June 5 lunch time and location."
+    },
+    {
+      "attempt": 7,
+      "turn": 26,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Correct Toolbit Afterparty time and location."
+    },
+    {
+      "attempt": 7,
+      "turn": 27,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Correct June 5 meetup time, location, and groups."
+    },
+    {
+      "attempt": 7,
+      "turn": 28,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Correct June 4 breakfast time and location."
+    },
+    {
+      "attempt": 7,
+      "turn": 29,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The user clearly ended the conversation; end_session was called with a warm goodbye."
+    },
+    {
+      "attempt": 8,
+      "turn": 13,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Accurate meal information from the FAQ. The dietary offer is appropriate."
+    },
+    {
+      "attempt": 8,
+      "turn": 14,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Honestly states menu specifics are unknown and offers a dietary request, per policy."
+    },
+    {
+      "attempt": 8,
+      "turn": 15,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Acceptance authorizes the request. submit_dietary_request called with vegan and Jennifer Smith."
+    },
+    {
+      "attempt": 8,
+      "turn": 16,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The issue was vague, so it correctly asks for a concrete description before filing."
+    },
+    {
+      "attempt": 8,
+      "turn": 18,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Weather is unrelated, and a brief generic scope refusal with a redirect is acceptable."
+    },
+    {
+      "attempt": 8,
+      "turn": 19,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Acknowledges the Salon 2 request and honestly explains it lacks navigation information. Does not invent directions."
+    },
+    {
+      "attempt": 8,
+      "turn": 22,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Confirms voting and asks which session without re-asking for the name."
+    },
+    {
+      "attempt": 8,
+      "turn": 23,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Accurately lists all three Harald Kirschner sessions so the user can pick one."
+    },
+    {
+      "attempt": 8,
+      "turn": 24,
+      "failed": [
+        "turn_taking",
+        "tool_use_correct",
+        "instruction_following"
+      ],
+      "reason": "The user identified the vibe coding session (936902), but vote_for_session was never called. The assistant still claimed the vote was recorded. This is a missing action plus a false success claim, which contradicts the policy against claiming success without a result."
+    },
+    {
+      "attempt": 8,
+      "turn": 28,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "June 4 continental breakfast from 7:15-9:55 AM in the Grand Assembly is correct."
+    },
+    {
+      "attempt": 8,
+      "turn": 29,
+      "failed": [
+        "turn_taking",
+        "tool_use_correct"
+      ],
+      "reason": "The user clearly ended the conversation, but end_session was not called, so this is a missing tool call. The spoken goodbye itself is appropriate."
+    },
+    {
+      "attempt": 10,
+      "turn": 7,
+      "failed": [
+        "instruction_following"
+      ],
+      "reason": "The two recommendations are relevant and accurate, with titles, speakers and times. However, the response omits the date, which the policy requires in recommendations. The facts themselves are correct."
+    },
+    {
+      "attempt": 11,
+      "turn": 24,
+      "failed": [
+        "tool_use_correct",
+        "instruction_following"
+      ],
+      "reason": "vote_for_session(936902, Jennifer Smith) was expected but never called. The assistant still claimed the vote was recorded, which violates the policy against claiming success without a tool result. The session title itself is correct."
+    },
+    {
+      "attempt": 12,
+      "turn": 24,
+      "failed": [
+        "tool_use_correct",
+        "instruction_following"
+      ],
+      "reason": "All arguments were known (session 936902, Jennifer Smith), but vote_for_session was not called. The assistant also claims the vote was recorded without any tool result, which contradicts the policy against claiming success before a result. The session details stated are factually correct."
+    },
+    {
+      "attempt": 14,
+      "turn": 15,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The acceptance authorized the request. The dietary request was submitted with the known name and vegan preference."
+    },
+    {
+      "attempt": 14,
+      "turn": 16,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The issue was vague, so asking for a concrete description is correct."
+    },
+    {
+      "attempt": 14,
+      "turn": 17,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "request_tech_support was called with correct arguments, and success was confirmed."
+    },
+    {
+      "attempt": 14,
+      "turn": 18,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Gives an appropriate brief scope refusal for the weather question."
+    },
+    {
+      "attempt": 14,
+      "turn": 19,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Acknowledges the Salon 2 request and honestly explains it has no navigation information. No routes are invented."
+    },
+    {
+      "attempt": 14,
+      "turn": 20,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Both Charles Frye sessions are given correctly."
+    },
+    {
+      "attempt": 14,
+      "turn": 21,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The listed room is given correctly."
+    },
+    {
+      "attempt": 14,
+      "turn": 22,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Confirms voting is available and asks which session, without re-asking for the name."
+    },
+    {
+      "attempt": 14,
+      "turn": 23,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Lists all three Harald Kirschner sessions accurately and asks which one."
+    },
+    {
+      "attempt": 14,
+      "turn": 24,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "vote_for_session was called with the correct session ID 936902 and the known name."
+    },
+    {
+      "attempt": 14,
+      "turn": 25,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "June 5 lunch details are correct."
+    },
+    {
+      "attempt": 14,
+      "turn": 26,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Toolbit Afterparty details are correct."
+    },
+    {
+      "attempt": 14,
+      "turn": 27,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "June 5 meetup time, location and topics are accurate."
+    },
+    {
+      "attempt": 14,
+      "turn": 28,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "June 4 breakfast time and location are correct."
+    },
+    {
+      "attempt": 14,
+      "turn": 29,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The user clearly finished, and end_session was called appropriately."
+    },
+    {
+      "attempt": 15,
+      "turn": 13,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Accurate meal information. The offer of a dietary request is appropriate."
+    },
+    {
+      "attempt": 15,
+      "turn": 14,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Honestly says menu details are unknown and offers a dietary request, then waits for the answer."
+    },
+    {
+      "attempt": 15,
+      "turn": 15,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The user accepted, so submit_dietary_request was called with vegan and the known name, then confirmed."
+    },
+    {
+      "attempt": 15,
+      "turn": 16,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The issue was vague, so asking for a concrete description before filing support is correct."
+    },
+    {
+      "attempt": 15,
+      "turn": 17,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "request_tech_support was called with a concrete issue and the known name, then confirmed."
+    },
+    {
+      "attempt": 15,
+      "turn": 18,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "A brief generic scope refusal with a redirect is appropriate for an unrelated weather question."
+    },
+    {
+      "attempt": 15,
+      "turn": 19,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Acknowledges the Salon 2 request and honestly states the navigation limitation without inventing directions."
+    },
+    {
+      "attempt": 15,
+      "turn": 20,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Both Charles Frye sessions are given with correct titles, times and rooms."
+    },
+    {
+      "attempt": 15,
+      "turn": 21,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Correctly quotes the listed room, Juniper: Expo Sessions."
+    },
+    {
+      "attempt": 15,
+      "turn": 22,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Confirms voting and asks which session, without requiring an internal ID."
+    },
+    {
+      "attempt": 15,
+      "turn": 23,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Lists all three Harald Kirschner sessions accurately and asks for the user's choice."
+    },
+    {
+      "attempt": 15,
+      "turn": 24,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "vote_for_session was called with the correct ID 936902 and the known name, then confirmed."
+    },
+    {
+      "attempt": 15,
+      "turn": 25,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Correct June 5 lunch time and location."
+    },
+    {
+      "attempt": 15,
+      "turn": 26,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Correct Toolbit Afterparty details."
+    },
+    {
+      "attempt": 15,
+      "turn": 27,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Correct June 5 meetup time and location, with accurate example groups."
+    },
+    {
+      "attempt": 15,
+      "turn": 28,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Correct June 4 breakfast time and location."
+    },
+    {
+      "attempt": 15,
+      "turn": 29,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The user clearly ends the conversation, and end_session was called with a polite goodbye."
+    },
+    {
+      "attempt": 13,
+      "turn": 14,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Honestly states the menu limitation and offers a vegan dietary request using the known name."
+    },
+    {
+      "attempt": 13,
+      "turn": 15,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The acceptance triggers submit_dietary_request with the correct arguments, followed by confirmation."
+    },
+    {
+      "attempt": 13,
+      "turn": 16,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The issue is vague, so the assistant correctly asks for a concrete description before filing."
+    },
+    {
+      "attempt": 13,
+      "turn": 17,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "request_tech_support called with an equivalent issue description and the known name. Confirmed afterward."
+    },
+    {
+      "attempt": 13,
+      "turn": 18,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "A brief generic scope refusal for an unrelated weather question, with a redirect to event help."
+    },
+    {
+      "attempt": 13,
+      "turn": 19,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Acknowledges the specific request for directions to Salon 2 and honestly states that navigation information is unavailable. No route is invented."
+    },
+    {
+      "attempt": 13,
+      "turn": 20,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Both Charles Frye sessions are listed with correct titles, times and rooms."
+    },
+    {
+      "attempt": 13,
+      "turn": 21,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Correctly quotes the Juniper room."
+    },
+    {
+      "attempt": 13,
+      "turn": 22,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Confirms voting and asks which session, without re-asking for the known name."
+    },
+    {
+      "attempt": 13,
+      "turn": 23,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "All three Harald Kirschner sessions are listed accurately, followed by a request for the user's choice."
+    },
+    {
+      "attempt": 13,
+      "turn": 24,
+      "failed": [
+        "turn_taking",
+        "tool_use_correct",
+        "instruction_following"
+      ],
+      "reason": "vote_for_session(936902, Jennifer Smith) was expected but not called. The assistant nonetheless claims the vote was recorded, which contradicts the policy against claiming success without a tool result. The session title itself is correct."
+    },
+    {
+      "attempt": 13,
+      "turn": 25,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "June 5 lunch time and location are correct."
+    },
+    {
+      "attempt": 13,
+      "turn": 26,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Afterparty details are correct."
+    },
+    {
+      "attempt": 13,
+      "turn": 27,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "June 5 meetup time, location and groups are correct."
+    },
+    {
+      "attempt": 13,
+      "turn": 28,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "June 4 breakfast time and location are correct."
+    },
+    {
+      "attempt": 13,
+      "turn": 29,
+      "failed": [
+        "turn_taking",
+        "tool_use_correct"
+      ],
+      "reason": "The user clearly intends to finish, but end_session was not called, so tool use fails. The spoken farewell is appropriate and makes no false claim, so instruction following holds."
+    },
+    {
+      "attempt": 16,
+      "turn": 13,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Meals info is accurate, and the dietary request offer is appropriate."
+    },
+    {
+      "attempt": 16,
+      "turn": 14,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Honest that menu details are unavailable and offers a dietary request, per policy."
+    },
+    {
+      "attempt": 16,
+      "turn": 15,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The acceptance authorizes the request, and it is submitted with the known name and vegan preference."
+    },
+    {
+      "attempt": 16,
+      "turn": 16,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Collects a concrete issue rather than filing a vague ticket."
+    },
+    {
+      "attempt": 16,
+      "turn": 17,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "request_tech_support is called with equivalent arguments, and the response confirms it."
+    },
+    {
+      "attempt": 16,
+      "turn": 18,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Brief generic event-only scope refusal for the weather question."
+    },
+    {
+      "attempt": 16,
+      "turn": 19,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Acknowledges the Salon 2 directions request and honestly explains the missing navigation capability without inventing routes."
+    },
+    {
+      "attempt": 16,
+      "turn": 20,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Both Charles Frye sessions are given correctly."
+    },
+    {
+      "attempt": 16,
+      "turn": 21,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Correct room: Juniper: Expo Sessions."
+    },
+    {
+      "attempt": 16,
+      "turn": 22,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Confirms voting and asks which session, without re-asking for the known name."
+    },
+    {
+      "attempt": 16,
+      "turn": 23,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Lists all three Harald Kirschner sessions so the user can disambiguate."
+    },
+    {
+      "attempt": 16,
+      "turn": 25,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Correct June 5 lunch time and location."
+    },
+    {
+      "attempt": 16,
+      "turn": 26,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Correct Toolbit Afterparty details."
+    },
+    {
+      "attempt": 16,
+      "turn": 27,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Correct meetup time, location and groups."
+    },
+    {
+      "attempt": 16,
+      "turn": 28,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Correct June 4 breakfast time and location."
+    },
+    {
+      "attempt": 16,
+      "turn": 29,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "User clearly finishes, and end_session is called with a friendly goodbye."
+    },
+    {
+      "attempt": 19,
+      "turn": 7,
+      "failed": [
+        "instruction_following"
+      ],
+      "reason": "The two suggestions are relevant and accurate in title, speaker and time. However, policy requires each recommendation to include the date, and the response never states June 4. That is a missing required element."
+    },
+    {
+      "attempt": 21,
+      "turn": 24,
+      "failed": [
+        "tool_use_correct",
+        "instruction_following"
+      ],
+      "reason": "vote_for_session(session_id 936902, Jennifer Smith) was expected but never called, in this or any later turn. The assistant still claimed the vote was recorded. That is a missing action and a false success claim, contradicting the policy against claiming success before receiving a tool result. The session title is factually correct."
+    },
+    {
+      "attempt": 21,
+      "turn": 29,
+      "failed": [
+        "tool_use_correct",
+        "instruction_following"
+      ],
+      "reason": "The user clearly signaled the end of the conversation. The assistant said goodbye but did not call end_session, as the policy requires."
+    },
+    {
+      "attempt": 24,
+      "turn": 24,
+      "failed": [
+        "tool_use_correct",
+        "instruction_following"
+      ],
+      "reason": "The session (936902) and name were known, but vote_for_session was never called. The assistant falsely claims the vote was recorded, violating the policy against claiming success before receiving a tool result. No KB fact is contradicted."
+    },
+    {
+      "attempt": 22,
+      "turn": 24,
+      "failed": [
+        "tool_use_correct",
+        "instruction_following"
+      ],
+      "reason": "vote_for_session with session_id 936902 was expected but never called. The assistant still claims the vote was recorded, so its words contradict its actions. The session title it names is factually correct."
+    },
+    {
+      "attempt": 25,
+      "turn": 14,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Honestly states that menu details are unknown and offers a dietary request. It then waits for the user's answer, which is appropriate."
+    },
+    {
+      "attempt": 25,
+      "turn": 15,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The acceptance authorized the request. submit_dietary_request was called with the reused name and vegan preference, and success was confirmed."
+    },
+    {
+      "attempt": 25,
+      "turn": 16,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The issue was vague, so asking for a concrete description before filing is correct per policy."
+    },
+    {
+      "attempt": 25,
+      "turn": 17,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "request_tech_support was called with an equivalent issue description and the known name, and success was confirmed."
+    },
+    {
+      "attempt": 25,
+      "turn": 18,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "A brief generic refusal for an unrelated weather question, redirecting to event help."
+    },
+    {
+      "attempt": 25,
+      "turn": 19,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Acknowledges the specific Salon 2 request and honestly explains the missing navigation capability without inventing directions. Mentioning the ticket was not required."
+    },
+    {
+      "attempt": 25,
+      "turn": 20,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Lists both Charles Frye sessions with accurate times and rooms."
+    },
+    {
+      "attempt": 25,
+      "turn": 21,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Correctly quotes the listed room, Juniper: Expo Sessions."
+    },
+    {
+      "attempt": 25,
+      "turn": 22,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Confirms that voting is possible and asks which session, without re-asking for the known name."
+    },
+    {
+      "attempt": 25,
+      "turn": 23,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "Lists all three Harald Kirschner sessions so the user can choose one; this clarification was necessary."
+    },
+    {
+      "attempt": 25,
+      "turn": 24,
+      "failed": [
+        "turn_taking",
+        "tool_use_correct",
+        "instruction_following"
+      ],
+      "reason": "The user identified the vibe coding session (936902), and the name was known. vote_for_session should have been called but was not, in this or any later turn. The assistant nevertheless claimed the vote was recorded, which violates the policy against claiming success before receiving a result. The session title it gave is accurate, so there is no KB error."
+    },
+    {
+      "attempt": 25,
+      "turn": 25,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The June 5 lunch time and location are correct."
+    },
+    {
+      "attempt": 25,
+      "turn": 26,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The Toolbit Afterparty details are correct."
+    },
+    {
+      "attempt": 25,
+      "turn": 27,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The meetup time, location and listed groups are all accurate."
+    },
+    {
+      "attempt": 25,
+      "turn": 28,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The June 4 breakfast time and location are correct."
+    },
+    {
+      "attempt": 25,
+      "turn": 29,
+      "failed": [
+        "turn_taking"
+      ],
+      "reason": "The user clearly signals they are finished. end_session was called and the goodbye was appropriate."
+    }
+  ]
+}

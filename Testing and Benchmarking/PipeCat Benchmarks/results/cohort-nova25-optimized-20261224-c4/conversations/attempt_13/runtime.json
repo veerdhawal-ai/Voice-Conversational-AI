@@ -1,0 +1,7 @@
+{
+  "model_name": "amazon.nova-2-5-sonic",
+  "turns": 30,
+  "status": "completed",
+  "valid": true,
+  "note": "runtime-only; scoring is performed post-run"
+}

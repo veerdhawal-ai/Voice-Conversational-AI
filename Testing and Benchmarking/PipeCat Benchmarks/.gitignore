@@ -5,3 +5,9 @@ run1.pid
 judge*.log
 judge*.pid
 judge_started_utc.txt
+cohorts/
+cohort_runner.log
+cohort_runner.pid
+score*.log
+score.pid
+__pycache__/

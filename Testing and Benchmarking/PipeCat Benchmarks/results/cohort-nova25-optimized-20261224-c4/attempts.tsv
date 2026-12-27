@@ -1,0 +1,26 @@
+attempt	started_utc	ended_utc	seconds	exit_code	status	run_dir	detail
+4	2026-12-24T12:12:27Z	2026-12-24T12:20:21Z	474	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T071229_amazon.nova-2-5-sonic_a43830b9	
+3	2026-12-24T12:12:22Z	2026-12-24T12:20:22Z	480	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T071224_amazon.nova-2-5-sonic_325b3ed6	
+2	2026-12-24T12:12:17Z	2026-12-24T12:20:23Z	485	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T071219_amazon.nova-2-5-sonic_d207aa2f	
+1	2026-12-24T12:12:12Z	2026-12-24T12:20:39Z	506	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T071215_amazon.nova-2-5-sonic_b108df0c	
+6	2026-12-24T12:20:26Z	2026-12-24T12:28:25Z	478	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T072029_amazon.nova-2-5-sonic_69bafa01	
+5	2026-12-24T12:20:21Z	2026-12-24T12:28:35Z	493	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T072024_amazon.nova-2-5-sonic_98fe4cb4	
+7	2026-12-24T12:20:31Z	2026-12-24T12:28:43Z	492	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T072033_amazon.nova-2-5-sonic_a14ac54f	
+8	2026-12-24T12:20:39Z	2026-12-24T12:28:53Z	494	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T072042_amazon.nova-2-5-sonic_b17c61a7	
+10	2026-12-24T12:28:35Z	2026-12-24T12:36:21Z	466	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T072837_amazon.nova-2-5-sonic_22b9c777	
+9	2026-12-24T12:28:25Z	2026-12-24T12:36:25Z	480	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T072828_amazon.nova-2-5-sonic_9f71901e	
+11	2026-12-24T12:28:43Z	2026-12-24T12:36:41Z	478	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T072845_amazon.nova-2-5-sonic_511f9665	
+12	2026-12-24T12:28:53Z	2026-12-24T12:36:55Z	482	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T072855_amazon.nova-2-5-sonic_be5a9921	
+14	2026-12-24T12:36:26Z	2026-12-24T12:44:26Z	480	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T073628_amazon.nova-2-5-sonic_74c17838	
+15	2026-12-24T12:36:41Z	2026-12-24T12:44:49Z	488	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T073643_amazon.nova-2-5-sonic_398a3dbd	
+13	2026-12-24T12:36:21Z	2026-12-24T12:44:54Z	513	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T073623_amazon.nova-2-5-sonic_64e8a96d	
+16	2026-12-24T12:36:55Z	2026-12-24T12:44:58Z	483	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T073657_amazon.nova-2-5-sonic_660cd0a4	
+18	2026-12-24T12:44:49Z	2026-12-24T12:52:23Z	454	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T074451_amazon.nova-2-5-sonic_19d1db65	
+17	2026-12-24T12:44:26Z	2026-12-24T12:52:24Z	478	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T074428_amazon.nova-2-5-sonic_6f6ee75a	
+19	2026-12-24T12:44:54Z	2026-12-24T12:52:30Z	456	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T074456_amazon.nova-2-5-sonic_3d7bda44	
+20	2026-12-24T12:44:59Z	2026-12-24T12:52:43Z	463	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T074501_amazon.nova-2-5-sonic_b831bc04	
+21	2026-12-24T12:52:23Z	2026-12-24T13:00:08Z	465	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T075225_amazon.nova-2-5-sonic_52e8a3a1	
+24	2026-12-24T12:52:43Z	2026-12-24T13:00:34Z	471	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T075244_amazon.nova-2-5-sonic_53248186	
+22	2026-12-24T12:52:28Z	2026-12-24T13:00:34Z	486	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T075230_amazon.nova-2-5-sonic_faa3e239	
+23	2026-12-24T12:52:33Z	2026-12-24T13:00:48Z	496	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T075235_amazon.nova-2-5-sonic_d836678d	
+25	2026-12-24T13:00:08Z	2026-12-24T13:07:58Z	471	0	complete	runs/aiwf_medium_context_speech_nova_sonic_optimized/20261224T080011_amazon.nova-2-5-sonic_45464272	

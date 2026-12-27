@@ -1,0 +1,19 @@
+{
+  "campaign": "nova25-optimized-20261224-c4",
+  "benchmark": "aiwf_medium_context_speech_nova_sonic_optimized",
+  "model": "amazon.nova-2-5-sonic",
+  "pipeline": "nova-sonic",
+  "target_complete": 25,
+  "max_concurrent": 4,
+  "timeout_seconds": 1800,
+  "attempt_cap": 50,
+  "recovery": false,
+  "environment": {
+    "MTE_NOVA_KB_CONTEXT_ROLE": "user",
+    "MTE_ENABLE_RECOVERY": "0",
+    "MTE_DEDUPE_TOOL_CALLS": "1",
+    "MTE_TOOL_RESULT_RUN_LLM": "0",
+    "AWS_REGION": "us-east-1"
+  },
+  "started_utc": "2026-12-24T12:12:12Z"
+}
